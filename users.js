@@ -9,6 +9,7 @@
 const MUSIC_TRACKS = [
   { name: "Cyber Christmas", file: "assets/music/cyber-christmas.mp3" },
   { name: "Neon Snow", file: "assets/music/neon-snow.mp3" },
+  { name: "Pianino", file: "assets/music/pianino.mp3" },
   { name: "Soft Piano", file: "assets/music/soft-piano.mp3" }
 ];
 
