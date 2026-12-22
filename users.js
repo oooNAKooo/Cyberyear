@@ -10,7 +10,7 @@ const MUSIC_TRACKS = [
   { name: "Cyber Christmas", file: "assets/music/cyber-christmas.mp3" },
   { name: "Neon Snow", file: "assets/music/neon-snow.mp3" },
   { name: "Pianino", file: "assets/music/pianino.mp3" },
-  { name: "Soft Piano", file: "assets/music/soft-piano.mp3" }
+  { name: "Soft Piano", file: "assets/music/pianino.mp3" }
 ];
 
 const SHARED_MESSAGE = "Пусть в новом году у каждого найдётся свой маршрут к мечте, силы для перемен и люди, с которыми хочется разделить самые яркие моменты.";
