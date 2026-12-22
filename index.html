@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070914">
+  <meta name="description" content="SYSTEM 2027 — персональная новогодняя передача из будущего.">
+  <title>SYSTEM 2027 // New Year Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="cyber-city" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SYSTEM 2027"><span class="brand-mark">S</span><span>SYSTEM<span class="brand-year">_2027</span></span></a>
+    <div class="top-status"><span class="status-dot"></span><span id="systemStatus">SYSTEM ONLINE</span></div>
+    <div class="top-actions">
+      <span class="audio-label" id="audioLabel">AUDIO OFF</span>
+      <button class="icon-btn" id="soundToggle" aria-label="Включить или выключить звук" title="Звук">♫</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen active" id="screen-welcome">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> INCOMING TRANSMISSION // 31.12.2026</div>
+          <h1>WELCOME TO<br><span class="gradient-text">2027</span><span class="cursor">_</span></h1>
+          <p class="lead">Будущее уже отправило тебе сообщение.<br>Осталось установить соединение.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="startBtn">НАЧАТЬ ПОДКЛЮЧЕНИЕ <span>↗</span></button>
+            <div class="micro-copy">PERSONAL NEW YEAR PROTOCOL <span>•</span> v.2027.01</div>
+          </div>
+          <div class="music-panel">
+            <div class="music-panel-title"><span class="tiny-eq"><i></i><i></i><i></i></span> SOUNDTRACK SELECTOR</div>
+            <div class="music-controls">
+              <select id="trackSelect" aria-label="Выбрать музыкальный трек"></select>
+              <button class="text-btn" id="previewTrack">ПРОСЛУШАТЬ ↗</button>
+            </div>
+            <p class="hint">Добавь свои MP3 в assets/music и пропиши их в users.js. Музыка запускается после нажатия.</p>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="holo-core"><div class="core-ring"></div><div class="core-symbol">✳</div><div class="core-caption">NEW YEAR<br>PROTOCOL</div></div>
+          <div class="float-tag tag-top">SIGNAL // 2027</div>
+          <div class="float-tag tag-bottom"><span class="status-dot"></span> TRANSMISSION READY</div>
+          <div class="countdown-card"><div class="card-label">TIME UNTIL 2027</div><div class="countdown" id="countdown"><span>--</span><small>D</small><span>--</span><small>H</small><span>--</span><small>M</small><span>--</span><small>S</small></div></div>
+        </div>
+      </div>
+      <div class="welcome-footer"><span>FRANKFURT NODE // EARTH</span><span>ENCRYPTED HOLIDAY CHANNEL</span><span>© 2026–2027</span></div>
+    </section>
+
+    <section class="screen narrow-screen" id="screen-identity">
+      <div class="section-kicker">01 / IDENTIFICATION</div>
+      <div class="panel identity-panel">
+        <div class="panel-corner"></div>
+        <div class="scan-icon"><span>⌁</span><div class="scan-line"></div></div>
+        <h2>КТО НА СВЯЗИ?</h2>
+        <p class="muted">Введи имя, чтобы система нашла твою персональную передачу.</p>
+        <form id="identityForm">
+          <label class="field-label" for="nameInput">USER IDENTIFIER</label>
+          <input id="nameInput" autocomplete="name" placeholder="Например, Александр" required>
+          <p class="error-message" id="identityError" role="alert"></p>
+          <button class="primary-btn full-btn" type="submit">ПОДТВЕРДИТЬ ЛИЧНОСТЬ <span>↗</span></button>
+        </form>
+        <div class="panel-foot"><span>SECURE ACCESS</span><span>IDENTIFICATION REQUIRED</span></div>
+      </div>
+      <button class="back-btn" data-go="welcome">← НАЗАД</button>
+    </section>
+
+    <section class="screen narrow-screen" id="screen-scan">
+      <div class="section-kicker">02 / INITIALIZATION</div>
+      <div class="panel scan-panel">
+        <div class="scan-visual"><div class="scan-circle"><div class="scan-cross">+</div><div class="scan-sweep"></div></div></div>
+        <h2 id="scanTitle">АНАЛИЗ ПРОФИЛЯ</h2>
+        <p class="muted" id="scanSubtitle">Система проверяет персональный канал...</p>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-meta"><span id="progressLabel">INITIALIZING</span><span id="progressPercent">0%</span></div>
+        <div class="terminal" id="terminal" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="screen content-screen" id="screen-message">
+      <div class="section-kicker">03 / PERSONAL TRANSMISSION</div>
+      <div class="message-layout">
+        <div class="message-main panel">
+          <div class="message-topline"><span>INCOMING // PRIVATE</span><span id="messageDate"></span></div>
+          <div class="profile-chip"><span class="profile-avatar" id="avatarInitial">?</span><span><b id="profileName">USER</b><small>VERIFIED RECIPIENT</small></span><span class="verified">✓ VERIFIED</span></div>
+          <div class="message-rule"></div>
+          <div class="section-kicker accent-kicker">A MESSAGE FROM YOUR FUTURE</div>
+          <h2 id="greetingText">ТВОЯ НОВАЯ ГЛАВА НАЧИНАЕТСЯ СЕЙЧАС.</h2>
+          <p class="message-body" id="forecastText"></p>
+          <div class="future-letter">
+            <div class="future-letter-head"><span>▣ MESSAGE // 31.12.2027</span><span>+1 YEAR</span></div>
+            <p id="futureText" class="locked-message">•••• ••• ••••••• ••••• •••••••••</p>
+            <button class="text-btn decrypt-btn" id="decryptBtn">РАСШИФРОВАТЬ ПОСЛАНИЕ ↗</button>
+          </div>
+          <button class="primary-btn" id="toGiftBtn">ПОЛУЧИТЬ ПЕРЕДАЧУ <span>↗</span></button>
+        </div>
+        <aside class="message-side">
+          <div class="side-card panel">
+            <div class="card-label">YOUR LUCKY SIGNAL</div>
+            <div class="lucky-number" id="luckyNumber">07</div>
+            <p>ТВОЙ СИМВОЛ ГОДА</p>
+          </div>
+          <div class="side-card panel quote-card"><div class="quote-mark">“</div><p id="wishText"></p><span>PERSONAL WISH</span></div>
+          <button class="secondary-btn full-btn" id="predictionBtn">↻ ПОЛУЧИТЬ ПРЕДСКАЗАНИЕ</button>
+          <div class="prediction-result" id="predictionResult" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen content-screen" id="screen-gift">
+      <div class="section-kicker">04 / GIFT IDENTIFIED</div>
+      <div class="gift-layout">
+        <div class="gift-copy">
+          <div class="section-kicker accent-kicker">A PACKAGE FOR YOU</div>
+          <h2>ТВОЙ ПОДАРОК<br><span class="gradient-text">ОЖИДАЕТ.</span></h2>
+          <p class="muted">Система обнаружила персональную посылку. Запусти протокол раскрытия.</p>
+          <div class="gift-number-box"><span>PACKAGE ID</span><strong id="giftNumber">№ 07</strong><small>RECIPIENT MATCH: 100%</small></div>
+          <button class="primary-btn" id="revealGiftBtn">РАСКРЫТЬ ПОДАРОК <span>↗</span></button>
+          <p class="hint" id="giftHint">Подсказка: ...</p>
+        </div>
+        <div class="gift-stage" id="giftStage">
+          <div class="gift-glow"></div><div class="gift-box" id="giftBox"><div class="gift-lid"></div><div class="gift-ribbon"></div><div class="gift-bow">✳</div><div class="gift-box-front">?</div></div>
+          <div class="gift-image-wrap" id="giftImageWrap"><img id="giftImage" alt="Фотография подарка"><div class="image-scan"></div></div>
+          <div class="gift-caption" id="giftCaption">SEALED PACKAGE // WAITING FOR AUTHORIZATION</div>
+        </div>
+      </div>
+      <div class="gift-bottom-actions"><button class="secondary-btn" id="certificateBtn">СОЗДАТЬ СЕРТИФИКАТ ↓</button><button class="text-btn" id="toFinalBtn">ПЕРЕЙТИ К ФИНАЛУ ↗</button></div>
+    </section>
+
+    <section class="screen narrow-screen" id="screen-final">
+      <div class="final-particles"></div>
+      <div class="section-kicker">05 / HAPPY END</div>
+      <div class="final-content">
+        <div class="final-emblem">✳</div>
+        <div class="eyebrow centered">TRANSMISSION COMPLETE // 2027</div>
+        <h1>HAPPY<br><span class="gradient-text">NEW YEAR</span><span class="cursor">_</span></h1>
+        <p class="final-greeting" id="finalGreeting"></p>
+        <div class="shared-message panel"><span>GLOBAL MESSAGE // ALL RECIPIENTS</span><p id="sharedMessage"></p></div>
+        <div class="final-actions"><button class="primary-btn" id="finalCertificateBtn">СОХРАНИТЬ СЕРТИФИКАТ ↓</button><button class="secondary-btn" id="restartBtn">ЗАВЕРШИТЬ СЕАНС ↻</button></div>
+      </div>
+      <div class="final-footer">MAY THE FUTURE BE KIND TO YOU. // SYSTEM 2027</div>
+    </section>
+  </main>
+
+  <footer class="global-footer"><span>SYSTEM 2027</span><span id="footerMessage">ALL SYSTEMS NOMINAL</span><span>MADE FOR THE MOMENT</span></footer>
+  <audio id="backgroundMusic" preload="none" loop></audio>
+  <script src="users.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
